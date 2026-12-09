@@ -1,0 +1,61 @@
+name: Build binaries
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Build exe
+        run: pyinstaller --noconfirm SelectionActions.spec
+      - name: Assert exe exists
+        shell: pwsh
+        run: |
+          if (-not (Test-Path dist/SelectionActions.exe)) { throw "dist/SelectionActions.exe not found" }
+          Get-Item dist/SelectionActions.exe | Format-List Name, Length
+      - name: Upload to v0.2.0 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v0.2.0 dist/SelectionActions.exe --clobber
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install python3-tk
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Build binary
+        run: pyinstaller --noconfirm SelectionActions-linux.spec
+      - name: Assert binary exists and stage upload name
+        run: |
+          test -f dist/SelectionActions
+          ls -l dist/SelectionActions
+          cp dist/SelectionActions dist/SelectionActions-linux
+      - name: Upload to v0.2.0 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v0.2.0 dist/SelectionActions-linux --clobber
