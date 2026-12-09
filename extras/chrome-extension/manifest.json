@@ -1,0 +1,1 @@
+{"background":{"service_worker":"background.js"},"description":"テキストを選択して右クリックすると、メニューに「翻訳」と「検索」が追加されます。","manifest_version":3,"name":"選択テキスト翻訳・検索","permissions":["contextMenus","tabs"],"version":"1.0"}

@@ -1,0 +1,5 @@
+pynput>=1.7
+# Linux/X11 only: used directly for foreground-window detection
+# (_NET_WM_PID). pynput already depends on it on Linux; the marker keeps
+# Windows installs free of it.
+python-xlib>=0.31; sys_platform == 'linux'

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Selection Actions
+Comment=Popup with Translate / Search / Copy for the selected text (X11 only)
+# Adjust the path below to where you placed this project (or the built
+# binary). For autostart, copy this file to ~/.config/autostart/ .
+Exec=/home/yourname/selection-actions-oss/start.sh
+Path=/home/yourname/selection-actions-oss
+Terminal=false
+Categories=Utility;
+X-GNOME-Autostart-enabled=true
